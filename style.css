@@ -1,0 +1,243 @@
+/* ---------- Theme tokens (dark = default, light via system preference) ---------- */
+:root {
+    color-scheme: dark light;
+
+    --bg: #212121;
+    --name: #ffffff;
+    --name-hover: #c9c9c9;
+    --subscript: #c9c9c9;
+    --nav: #666666;
+    --nav-active: #c9c9c9;
+    --text: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: #ededed;
+        --name: #1c1c1c;
+        --name-hover: #555555;
+        --subscript: #444444;
+        --nav: #9a9a9a;
+        --nav-active: #2a2a2a;
+        --text: #1f1f1f;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    /* Centers both vertically and horizontally */
+    min-height: 100vh;
+    margin: 0;
+    padding: 5vh 24px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a,
+a:visited,
+a:hover,
+a:active {
+    color: inherit;
+}
+
+/* ---------- Name (Title) ---------- */
+#name {
+    text-align: center;
+    padding: 0;
+    max-width: 90vw;
+    margin: 0 auto;
+}
+
+#name a {
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: var(--name);
+    font-size: clamp(2.75rem, 6vw, 6.5rem);
+    font-weight: bold;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+#name a:hover {
+    color: var(--name-hover);
+}
+
+/* ---------- Sub text (academic titles) ---------- */
+.subscript p {
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--subscript);
+    letter-spacing: clamp(5px, 0.5vw, 9px);
+    font-size: clamp(0.95rem, 1.1vw, 1.4rem);
+}
+
+/* ---------- Navigation list ---------- */
+#list {
+    padding: clamp(28px, 3vw, 48px);
+    color: var(--nav);
+    letter-spacing: 2px;
+    word-spacing: 20px;
+    font-size: clamp(0.75rem, 0.85vw, 1.05rem);
+    text-transform: uppercase;
+    text-align: center;
+}
+
+#list li {
+    display: inline;
+    transition: color 0.3s ease;
+}
+
+#list ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.current {
+    color: var(--nav-active);
+}
+
+#list li:hover {
+    color: var(--nav-active);
+}
+
+#list a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* ---------- Main content's flexbox properties ---------- */
+.body-flex {
+    display: inline-flex;
+    flex-direction: row;
+    gap: clamp(20px, 3vw, 56px);
+    align-items: center;
+}
+
+/* ---------- Picture of myself ---------- */
+#image {
+    display: inline-block;
+    width: clamp(300px, 24vw, 480px);
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- Main text properties ---------- */
+#text {
+    /* Flexbox properties */
+    display: inline-flex;
+    flex-direction: column;
+    gap: 20px;
+    align-content: center;
+    /* text properties */
+    max-width: clamp(600px, 46vw, 880px);
+    text-align: left;
+    color: var(--text);
+    font-size: clamp(0.95rem, 1.05vw, 1.4rem);
+    line-height: 1.8;
+    word-spacing: 2px;
+}
+
+#text a {
+    transition: opacity 0.3s ease;
+}
+
+#text a:hover {
+    opacity: 0.65;
+}
+
+/* ---------- Entrance animation (staggered fade-up) ---------- */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#name,
+.subscript,
+#list,
+.body-flex {
+    animation: fade-in-up 0.8s ease both;
+}
+
+#name {
+    animation-delay: 0.1s;
+}
+
+.subscript {
+    animation-delay: 0.25s;
+}
+
+#list {
+    animation-delay: 0.4s;
+}
+
+.body-flex {
+    animation-delay: 0.55s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #name,
+    .subscript,
+    #list,
+    .body-flex {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/* ---------- Stacked layout for narrower screens / mobile ---------- */
+@media screen and (max-width: 1100px) {
+    .subscript p {
+        letter-spacing: 7px;
+        font-size: clamp(1rem, 3vw, 1.35rem);
+    }
+
+    #list {
+        font-size: clamp(0.85rem, 2.6vw, 1.5rem);
+        word-spacing: 12px;
+    }
+
+    #name a {
+        font-size: clamp(2.2rem, 9vw, 4.5rem);
+    }
+
+    .body-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #image {
+        width: min(550px, 80vw);
+    }
+
+    #text {
+        max-width: 100%;
+        padding: clamp(20px, 5vw, 50px);
+        padding-top: 0;
+        font-size: clamp(1.1rem, 4.2vw, 1.9rem);
+        line-height: 1.5;
+    }
+}
